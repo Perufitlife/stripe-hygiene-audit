@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stripe Hygiene Audit — Find $X/year you're leaking. $19 one-time scan.</title>
+<meta name="description" content="Independent Stripe account audit. We scan for zombie subscriptions, missing dunning, refund outliers, duplicate customers, and short grace periods. $19 one-time. Not affiliated with Stripe.">
+<meta property="og:title" content="Stripe Hygiene Audit — $19 one-time scan">
+<meta property="og:description" content="Find the money you're leaking through your Stripe account. Independent, one-time, $19.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0a0a;
+    color: #e7ecf8;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 48px 24px; }
+  .hero { padding-top: 32px; }
+  .eyebrow {
+    color: #635bff;
+    font-size: 13px;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  h2 {
+    font-size: 26px;
+    margin: 56px 0 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #e7ecf8;
+  }
+  p { margin-bottom: 16px; color: #c9d1d9; }
+  a { color: #635bff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .lede { font-size: 18px; color: #c9d1d9; }
+  .urgent { color: #f59e0b; font-weight: 600; }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .cta {
+    display: inline-block;
+    background: #635bff;
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 17px;
+    margin: 16px 0 8px;
+    transition: background 0.15s;
+  }
+  .cta:hover { background: #4f46e5; text-decoration: none; }
+  .cta-note { font-size: 14px; color: #8b949e; margin-top: 4px; }
+  .cta-secondary {
+    display: inline-block;
+    background: transparent;
+    color: #e7ecf8;
+    border: 1px solid #2a2a2a;
+    padding: 13px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    margin: 16px 8px 8px 0;
+  }
+  ul { padding-left: 20px; margin-bottom: 16px; }
+  li { margin-bottom: 10px; color: #c9d1d9; }
+  .check {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .check-num {
+    background: #635bff;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+  .check-body { flex: 1; }
+  .quote {
+    border-left: 3px solid #635bff;
+    padding: 8px 0 8px 20px;
+    margin: 24px 0;
+    color: #c9d1d9;
+    font-style: italic;
+  }
+  code {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #a78bfa;
+  }
+  .faq h3 { margin-top: 18px; color: #e7ecf8; }
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid #2a2a2a;
+    color: #8b949e;
+    font-size: 14px;
+  }
+  .disclaimer {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #8b949e;
+    margin-top: 16px;
+  }
+  .pill {
+    display: inline-block;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: #a78bfa;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="eyebrow">independent stripe account audit</div>
+    <h1>Find $X/year you're leaking through Stripe. <span style="color:#635bff;">$19</span> one-time scan.</h1>
+    <p class="lede">SaaS founders are losing real money to silent Stripe failures: zombie subs that never cancelled, dunning that never fires, refund patterns nobody sees. Send a read-only restricted key, get a fix-ready report in 48 hours.</p>
+    <a href="https://buy.stripe.com/dRm28reac7QCcSR9LkcAo0p" class="cta">Pay $19 and get the scan &rarr;</a>
+    <div class="cta-note urgent">First 10 buyers get a free follow-up scan 60 days later at $9 (normally $19). Locked in at checkout.</div>
+  </div>
+
+  <h2>What we check</h2>
+  <p>Every audit looks at the same five things. No upsell, no "well actually we found more issues for $499." Flat scope, flat price.</p>
+
+  <div class="check">
+    <div class="check-num">1</div>
+    <div class="check-body">
+      <h3>Zombie subscriptions</h3>
+      <p>Subscriptions still active 6+ months after the customer tried to cancel. Usually a botched portal config or a churned customer your support team forgot. We list every one with the date the cancel signal was first seen.</p>
+    </div>
+  </div>
+
+  <div class="check">
+    <div class="check-num">2</div>
+    <div class="check-body">
+      <h3>Dunning emails never sent</h3>
+      <p>Failed-payment retries where the customer never received the recovery email — either because Stripe's email setting is off, or because you wired your own and it broke. Money on the table.</p>
+    </div>
+  </div>
+
+  <div class="check">
+    <div class="check-num">3</div>
+    <div class="check-body">
+      <h3>Refund pattern outliers</h3>
+      <p>Customers with multiple refunds in 30 days, partial-refund staircases, and refunds processed after 90 days (often a dispute that was about to escalate). We flag the top 20 by amount.</p>
+    </div>
+  </div>
+
+  <div class="check">
+    <div class="check-num">4</div>
+    <div class="check-body">
+      <h3>Duplicate customers</h3>
+      <p>Same email, multiple customer objects. Same fingerprint card on different accounts. Common signal of broken signup flow or test-mode bleed. Usually 0.5-3% of your base.</p>
+    </div>
+  </div>
+
+  <div class="check">
+    <div class="check-num">5</div>
+    <div class="check-body">
+      <h3>Failed-payment grace periods set too short</h3>
+      <p>Most SaaS leak revenue because the default 4 retries over 2 weeks isn't enough for B2B cards. We measure your recovery curve and tell you the optimal retry window for your specific churn pattern.</p>
+    </div>
+  </div>
+
+  <h2>How it works</h2>
+  <ol style="padding-left: 20px;">
+    <li>Click the button above and pay $19 via Stripe Checkout.</li>
+    <li>Reply to your receipt email with a <strong>read-only restricted key</strong> (<code>rk_live_...</code>) — instructions linked in the receipt.</li>
+    <li>Within 48 hours you get a markdown + PDF report with the five findings, dollar estimates, and exact remediation steps.</li>
+    <li>Revoke the key. Done.</li>
+  </ol>
+
+  <div class="quote">
+    "Placeholder testimonial — the first 10 buyers will get a follow-up at $9 to share what we found. Real testimonials going here after."
+  </div>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+    <h3>1. Why would I give you a Stripe key?</h3>
+    <p>You don't give a full secret key. You give a <strong>restricted key</strong> with read-only scopes on subscriptions, customers, charges, refunds, and events. It cannot move money, issue refunds, or modify anything. <a href="https://stripe.com/docs/keys#limit-access" target="_blank">Stripe docs on restricted keys</a>.</p>
+
+    <h3>2. What if you abuse it anyway?</h3>
+    <p>The key is read-only — there's nothing to abuse beyond seeing aggregate data, which gets deleted after the report is delivered. I'm @renzomacar (Twitter/LinkedIn/GitHub), I run Rotatepilot.com and 12 Apify actors under my real name. Same Stripe account processes this $19 as my other products. If I burned trust, I'd burn three businesses at once.</p>
+
+    <h3>3. How do I revoke the key after?</h3>
+    <p>Dashboard &rarr; Developers &rarr; API keys &rarr; click the restricted key &rarr; "Roll key" or "Delete". 10 seconds. Recommend you do it as soon as you receive the report.</p>
+
+    <h3>4. Is this affiliated with Stripe?</h3>
+    <p><strong>No.</strong> This is an independent service. Stripe doesn't know I exist. They have no business relationship with this product, this domain, or me. If you want an official Stripe audit, contact your account manager (if you have one).</p>
+
+    <h3>5. What if you find nothing?</h3>
+    <p>You get a report saying "your hygiene is clean" with the numbers that prove it. Useful for an investor deck or a board meeting. No refund — $19 buys you the scan, not a guaranteed finding.</p>
+  </div>
+
+  <h2>Pay and get scanned</h2>
+  <p>$19 one-time. 48-hour turnaround. First 10 buyers locked into $9 follow-up scan in 60 days.</p>
+  <a href="https://buy.stripe.com/dRm28reac7QCcSR9LkcAo0p" class="cta">Pay $19 &rarr;</a>
+  <a href="mailto:hello@rotatepilot.com?subject=Stripe%20Hygiene%20Audit%20-%20Question&body=Hi%20Renzo%2C%0A%0AI%20have%20a%20question%20about%20the%20Stripe%20Hygiene%20Audit%20before%20I%20pay%3A%0A%0A" class="cta-secondary">Question first &rarr;</a>
+
+  <div class="disclaimer">
+    This service is provided by Renzo Macar (Perufitlife) as an independent third party. Not affiliated with, endorsed by, or sponsored by Stripe, Inc. "Stripe" is a trademark of Stripe, Inc. used here for descriptive purposes only.
+  </div>
+
+  <div class="footer">
+    <p>Run by <a href="https://rotatepilot.com" target="_blank">Renzo</a> &middot; <a href="mailto:hello@rotatepilot.com">hello@rotatepilot.com</a> &middot; Also: <a href="https://perufitlife.github.io/rls-audit-friday/" target="_blank">RLS Audit Friday $99</a></p>
+  </div>
+
+</div>
+</body>
+</html>
